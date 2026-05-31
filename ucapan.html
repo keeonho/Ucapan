@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Ucapkan Selamat Ulang Tahun untuk Kenneth</title>
+<link href="https://fonts.googleapis.com/css2?family=Chewy&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --c4: #A2D2FF; --c5: #8FC9FF;
+    --text: #2a4a6e; --text-light: #4a7aa0;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family:'Nunito',sans-serif; min-height:100vh;
+    color:var(--text); background:#c9e8ff; overflow-x:hidden;
+  }
+  .bg-fixed {
+    position:fixed; inset:0;
+    background-image: url('https://files.catbox.moe/qcu8wf.jpg');
+    background-size:cover; background-position:center; z-index:0;
+  }
+  .bg-overlay { position:fixed; inset:0; background:rgba(210,235,255,0.35); z-index:1; }
+
+  #app {
+    position:relative; z-index:2; min-height:100vh;
+    display:flex; flex-direction:column; align-items:center;
+    justify-content:center; padding:32px 16px;
+  }
+
+  .card {
+    background:rgba(255,255,255,0.78); backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+    border:1.5px solid rgba(255,255,255,0.9);
+    border-radius:32px; padding:28px 24px 32px;
+    width:100%; max-width:400px;
+    box-shadow:0 8px 40px rgba(100,170,255,0.2);
+    text-align:center;
+  }
+
+  .top-photo { width:90px; height:90px; border-radius:50%; object-fit:cover; border:4px solid rgba(255,255,255,0.95); box-shadow:0 4px 20px rgba(100,170,255,0.35); margin-bottom:12px; }
+  .card-title { font-family:'Chewy',cursive; font-size:1.7rem; color:var(--text); margin-bottom:4px; }
+  .card-sub { font-size:0.85rem; color:var(--text-light); font-weight:600; margin-bottom:24px; line-height:1.5; }
+
+  .field-label { font-family:'Chewy',cursive; font-size:1rem; color:var(--text-light); text-align:left; display:block; margin-bottom:6px; letter-spacing:.5px; }
+
+  input[type=text], textarea {
+    width:100%; padding:12px 16px;
+    border:2px solid rgba(143,201,255,0.45);
+    border-radius:18px; font-family:'Nunito',sans-serif;
+    font-size:0.9rem; font-weight:600;
+    background:rgba(255,255,255,0.7); color:var(--text);
+    outline:none; transition:border-color .2s ease;
+    margin-bottom:14px; display:block;
+  }
+  input[type=text]:focus, textarea:focus { border-color:var(--c5); }
+  textarea { resize:none; height:120px; line-height:1.6; }
+  input::placeholder, textarea::placeholder { color:rgba(42,74,110,0.35); }
+
+  .char-count { font-size:0.72rem; color:var(--text-light); text-align:right; margin-top:-10px; margin-bottom:12px; }
+
+  .btn-submit {
+    background:linear-gradient(135deg,var(--c4),var(--c5));
+    border:none; color:white; font-family:'Chewy',cursive;
+    font-size:1.3rem; letter-spacing:2px; padding:13px 0;
+    border-radius:50px; cursor:pointer; width:100%;
+    box-shadow:0 6px 20px rgba(143,201,255,0.5);
+    transition:all .25s ease; position:relative; overflow:hidden;
+  }
+  .btn-submit::after { content:''; position:absolute; inset:0; background:linear-gradient(135deg,rgba(255,255,255,0.22),transparent); border-radius:inherit; }
+  .btn-submit:hover { transform:translateY(-3px); box-shadow:0 10px 28px rgba(143,201,255,0.6); }
+  .btn-submit:active { transform:scale(.97); }
+  .btn-submit:disabled { opacity:.6; cursor:not-allowed; transform:none; }
+
+  .error-msg { color:#ff7eb3; font-size:.82rem; font-weight:700; min-height:18px; margin-bottom:10px; }
+  
+  #success-state { display:none; flex-direction:column; align-items:center; }
+  #success-state.show { display:flex; }
+  .success-icon { font-size:3.5rem; margin-bottom:12px; animation:bounce .6s ease infinite alternate; }
+  @keyframes bounce { from{transform:scale(1)} to{transform:scale(1.15)} }
+  .success-title { font-family:'Chewy',cursive; font-size:1.8rem; margin-bottom:6px; }
+  .success-sub { font-size:.85rem; color:var(--text-light); font-weight:600; line-height:1.6; }
+
+  .btn-back {
+    background:rgba(161,210,255,0.35); border:1.5px solid rgba(143,201,255,0.5);
+    color:var(--text); font-family:'Chewy',cursive; font-size:1rem;
+    letter-spacing:1px; padding:10px 28px; border-radius:50px; cursor:pointer;
+    transition:all .2s ease; margin-top:16px;
+  }
+  .btn-back:hover { background:rgba(143,201,255,0.5); transform:translateY(-2px); }
+
+  .floating-hearts { position:fixed; inset:0; pointer-events:none; z-index:3; overflow:hidden; }
+  .fh { position:absolute; bottom:-30px; animation:floatHeart linear infinite; opacity:.5; }
+  @keyframes floatHeart { 0%{transform:translateY(0) rotate(0);opacity:.5} 100%{transform:translateY(-110vh) rotate(20deg);opacity:0} }
+</style>
+</head>
+<body>
+<div class="bg-fixed"></div>
+<div class="bg-overlay"></div>
+<div class="floating-hearts" id="hearts-container"></div>
+
+<div id="app">
+  <div class="card">
+    <!-- FORM STATE -->
+    <div id="form-state">
+      <img class="top-photo" src="https://files.catbox.moe/zl7zfi.jpg" alt="Kenneth">
+      <div class="card-title">Happy Birthday Kenneth! 🩵</div>
+      <div class="card-sub">Tulis ucapan ulang tahun kamu untuk Kenneth ya~<br>♡</div>
+
+      <label class="field-label">nama kamu</label>
+      <input type="text" id="input-name" placeholder="nama kamu..." maxlength="50">
+
+      <label class="field-label">ucapan untuk Kenneth</label>
+      <textarea id="input-message" placeholder="tulis ucapan kamu disini..." maxlength="500" oninput="updateCount()"></textarea>
+      <div class="char-count"><span id="char-count">0</span>/500</div>
+
+      <div class="error-msg" id="error-msg"></div>
+      <button class="btn-submit" id="submit-btn" onclick="submitWish()">Kirim Ucapan 🩵</button>
+    </div>
+
+    <!-- SUCCESS STATE -->
+    <div id="success-state">
+      <div class="success-icon">🎉</div>
+      <div class="success-title">Terkirim!</div>
+      <div class="success-sub">Ucapan kamu sudah sampai ke Kenneth 🩵<br>Semoga dia seneng bacanya!</div>
+      <button class="btn-back" onclick="resetForm()">Kirim lagi</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============ CONFIG ============
+const SUPABASE_URL = 'https://qyxbekgwnaplubwaptct.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF5eGJla2d3bmFwbHVid2FwdGN0Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4MDIzNjQ1NywiZXhwIjoyMDk1ODEyNDU3fQ.WSFB_uDSO7B3-5rDTDFA24eYEhRZYoAg8LZbRKRCX8E';
+
+function updateCount() {
+  const msg = document.getElementById('input-message').value;
+  document.getElementById('char-count').textContent = msg.length;
+}
+
+async function submitWish() {
+  const name = document.getElementById('input-name').value.trim();
+  const message = document.getElementById('input-message').value.trim();
+  const errEl = document.getElementById('error-msg');
+  const btn = document.getElementById('submit-btn');
+
+  errEl.textContent = '';
+  if (!name) { errEl.textContent = 'nama kamu belum diisi'; return; }
+  if (!message) { errEl.textContent = 'ucapannya belum ditulis'; return; }
+  if (name.length < 2) { errEl.textContent = 'nama terlalu pendek!'; return; }
+
+  btn.disabled = true;
+  btn.textContent = 'mengirim...';
+
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/wishes`, {
+      method: 'POST',
+      headers: {
+        'apikey': SUPABASE_ANON_KEY,
+        'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
+        'Content-Type': 'application/json',
+        'Prefer': 'return=minimal'
+      },
+      body: JSON.stringify({ name, message })
+    });
+
+    if (res.ok || res.status === 201) {
+      document.getElementById('form-state').style.display = 'none';
+      const s = document.getElementById('success-state');
+      s.classList.add('show');
+    } else {
+      const err = await res.json().catch(() => ({}));
+      errEl.textContent = 'gagal kirim, coba lagi ya 😢';
+      console.error(err);
+    }
+  } catch (e) {
+    errEl.textContent = 'koneksi bermasalah, coba lagi 😢';
+  }
+
+  btn.disabled = false;
+  btn.textContent = 'Kirim Ucapan 🩵';
+}
+
+function resetForm() {
+  document.getElementById('input-name').value = '';
+  document.getElementById('input-message').value = '';
+  document.getElementById('char-count').textContent = '0';
+  document.getElementById('error-msg').textContent = '';
+  document.getElementById('form-state').style.display = 'block';
+  document.getElementById('success-state').classList.remove('show');
+}
+
+// Hearts
+function spawnHeart() {
+  const c = document.getElementById('hearts-container');
+  const h = document.createElement('div');
+  h.className = 'fh';
+  h.textContent = Math.random() > 0.5 ? '🩵' : '💙';
+  h.style.left = Math.random() * 100 + '%';
+  h.style.animationDuration = (7 + Math.random() * 6) + 's';
+  h.style.animationDelay = (Math.random() * 4) + 's';
+  h.style.fontSize = (0.7 + Math.random() * 0.8) + 'rem';
+  c.appendChild(h);
+  setTimeout(() => h.remove(), 15000);
+}
+setInterval(spawnHeart, 2000);
+</script>
+</body>
+</html>
